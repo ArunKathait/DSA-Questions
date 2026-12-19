@@ -1,4 +1,4 @@
-
+**********************************************APPROACH 1st*************************************************************
 class Solution {// Time Complexity:  O(m + n)                 Space Complexity: O(m)
 public:
     bool isPrefixString(string s, vector<string>& words) {

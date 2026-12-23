@@ -1,0 +1,120 @@
+// NOTES :
+
+┌──────────────────────────────────────────────────────────────┐
+│          🌳 BINARY TREE – PATTERN RECOGNITION TRICKS         │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│  1. POSTORDER DFS (Left → Right → Root)                      │
+│     Think: Children → Parent                                 │
+│                                                              │
+│     Use when parent needs information from its children.     │
+│     • Height / Depth of subtree                              │
+│     • Maximum / Minimum value in subtree                     │
+│     • Diameter of binary tree                                │
+│     • Balanced binary tree                                   │
+│     • Subtree sum / Subtree size                             │
+│     • Count nodes satisfying subtree conditions              │
+│                                                              │
+│     Recognition Trick:                                       │
+│     "What can I calculate about this node using its          │
+│      left and right subtrees?" → POSTORDER                   │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│  2. PREORDER DFS (Root → Left → Right)                       │
+│     Think: Parent → Children                                 │
+│                                                              │
+│     Use when information must be passed down to children.    │
+│     • Root-to-leaf path problems                             │
+│     • Path Sum                                               │
+│     • Passing current maximum / minimum along a path         │
+│     • Ancestor-based conditions                              │
+│     • Constructing / Copying a tree                          │
+│                                                              │
+│     Recognition Trick:                                       │
+│     If child needs information from parent or ancestors      │
+│     → PREORDER                                               │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│  3. INORDER DFS (Left → Root → Right)                        │
+│     Think: BST + Sorted Order                                │
+│                                                              │
+│     Particularly useful for Binary Search Trees (BST).       │
+│     • Validate BST                                           │
+│     • Kth smallest element in BST                            │
+│     • Find sorted order of BST                               │
+│     • Recover BST                                            │
+│     • Find predecessor / successor                           │
+│                                                              │
+│     Recognition Trick:                                       │
+│     Inorder traversal of BST gives sorted ascending order.   │
+│     → INORDER                                                │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│  4. LEVEL ORDER TRAVERSAL (BFS)                              │
+│     Think: Queue + Level-wise Processing                     │
+│                                                              │
+│     Use when problem talks about levels or distances.        │
+│     • Level order traversal                                  │
+│     • Zigzag traversal                                       │
+│     • Right / Left side view                                 │
+│     • Minimum depth                                          │
+│     • Average of each level                                  │
+│     • Nodes at a particular level                            │
+│                                                              │
+│     Recognition Trick:                                       │
+│     Level, nearest, minimum edges, level-wise processing     │
+│     → BFS                                                    │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│  5. DFS + GLOBAL ANSWER                                      │
+│     Think: Return + Update                                   │
+│                                                              │
+│     Use when every node contributes to one final answer.     │
+│     • Diameter of binary tree                                │
+│     • Count good nodes                                       │
+│     • Count dominant nodes                                   │
+│     • Maximum path sum                                       │
+│                                                              │
+│     Recognition Trick:                                       │
+│     Recursive function returns information to parent,        │
+│     while a separate variable maintains the overall answer.  │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│  6. DFS + BACKTRACKING                                       │
+│     Think: Choose → Explore → Undo                           │
+│                                                              │
+│     Use to explore all possible paths or combinations.       │
+│     • Path Sum II                                            │
+│     • All root-to-leaf paths                                 │
+│     • Paths satisfying a condition                           │
+│                                                              │
+│     Recognition Trick:                                       │
+│     If modifying a shared path/vector while going down,      │
+│     undo the modification when returning.                    │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│  7. TREE CONSTRUCTION                                        │
+│     Think: Recursion + Index / Range                         │
+│                                                              │
+│     Use when building a tree from traversal arrays.          │
+│     • Preorder + Inorder                                     │
+│     • Postorder + Inorder                                    │
+│     • Sorted array to BST                                    │
+│     • Serialize / Deserialize                                │
+│                                                              │
+│     Recognition Trick:                                       │
+│     Identify root first, then divide elements into           │
+│     left and right subtrees.                                 │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│                    ⭐ GOLDEN RULE ⭐                        │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│  CHILDREN → PARENT        = POSTORDER                        │
+│  PARENT → CHILDREN        = PREORDER                         │
+│  BST SORTED ORDER         = INORDER                          │
+│  LEVEL BY LEVEL           = BFS                              │
+│  ALL POSSIBLE PATHS       = BACKTRACKING                     │
+│  RETURN + UPDATE ANSWER   = DFS + GLOBAL                     │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘

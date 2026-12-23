@@ -186,3 +186,126 @@ public:
 └──────────────────────────────────────────────────────┘
 
 */
+
+************************************************APPROACH 3rd(SLIDING WINDOW)**********************************************
+
+class Solution {// TIME:  O(26 × n) = O(n)                       SPACE: O(26) = O(1)
+public:
+    // Counts all substrings having at most k distinct characters.
+    long long atMostK(string &s, int k) {
+
+        if(k <= 0) return 0;
+
+        int n = s.length();
+
+        // Frequency of each character in the current window.
+        vector<int> freq(26, 0);
+
+        int left = 0;
+        int distinct = 0;
+
+        long long count = 0;
+
+        for(int right = 0; right < n; right++)
+        {
+            // Include the current character in the window.
+            int index = s[right] - 'a';
+
+            if(freq[index] == 0)
+            {
+                distinct++;
+            }
+
+            freq[index]++;
+
+            // Shrink the window until distinct characters <= k.
+            while(distinct > k)
+            {
+                int leftIndex = s[left] - 'a';
+
+                freq[leftIndex]--;
+
+                if(freq[leftIndex] == 0)
+                {
+                    distinct--;
+                }
+
+                left++;
+            }
+
+            // Every substring ending at right and starting
+            // from left to right has at most k distinct characters.
+            count += (right - left + 1);
+        }
+
+        return count;
+    }
+
+    long long appealSum(string s) {
+
+        long long totalAppeal = 0;
+
+        // Maximum possible distinct lowercase characters = 26.
+        for(int k = 1; k <= 26; k++)
+        {
+            // Exactly k = At most k - At most (k - 1).
+            long long exactlyK = atMostK(s, k) - atMostK(s, k - 1);
+
+            // Each substring with exactly k distinct characters
+            // contributes k to the total appeal.
+            totalAppeal += (long long)k * exactlyK;
+        }
+
+        return totalAppeal;
+    }
+};
+
+/*
+
+┌──────────────────────────────────────────────────────────────┐
+│ LeetCode 2262 – Total Appeal of A String                     │
+├──────────────────────────────────────────────────────────────┤
+│ APPROACH: Sliding Window + AtMostK + ExactlyK                │
+│                                                              │
+│ INTUITION:                                                   │
+│ Appeal of a substring = number of distinct characters.       │
+│ Instead of generating every substring, group substrings      │
+│ according to their number of distinct characters.            │
+│                                                              │
+│ MAIN FORMULA:                                                │
+│ Total Appeal = Σ (k × countExactlyK(k))                      │
+│                                                              │
+│ HOW TO FIND EXACTLY K?                                       │
+│                                                              │
+│ ExactlyK(k) = AtMostK(k) - AtMostK(k - 1)                    │
+│                                                              │
+│ AtMostK(k) counts all substrings having at most k distinct   │
+│ characters.                                                  │
+│ Subtracting AtMostK(k-1) leaves only substrings having       │
+│ exactly k distinct characters.                               │
+│                                                              │
+│ SLIDING WINDOW WORKING:                                      │
+│ 1. Expand the window by moving right.                        │
+│ 2. Store character frequencies in a frequency array.         │
+│ 3. If a character's frequency becomes 1, increase distinct.  │
+│ 4. If distinct > k, move left and reduce frequencies until   │
+│    the window has at most k distinct characters.             │
+│ 5. Add (right - left + 1) to the count.                      │
+│                                                              │
+│ WHY (right - left + 1)?                                      │
+│ Every substring ending at right and starting from            │
+│ left through right is valid:                                 │
+│                                                              │
+│ s[left...right], s[left+1...right], ..., s[right...right]    │
+│                                                              │
+│ FINAL CALCULATION:                                           │
+│ For every k from 1 to 26:                                    │
+│   exactlyK = atMostK(k) - atMostK(k-1)                       │
+│   answer += k × exactlyK                                     │
+│                                                              │
+│ TIME: O(26 × n) = O(n)                                       │
+│       26 is the fixed lowercase English alphabet size.       │
+│ SPACE: O(26) = O(1)                                          │
+└──────────────────────────────────────────────────────────────┘
+
+*/

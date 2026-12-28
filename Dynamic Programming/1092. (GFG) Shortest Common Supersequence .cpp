@@ -268,8 +268,3 @@ class Solution {
         return ans;
     }
 };
-
-
-**************************************************(PRINT SCS --> LEETCODE QUESTION)************************************
-
-// NOTE : In above code we are finding SCS but here we have to print LCS which is asked in leetcode question.

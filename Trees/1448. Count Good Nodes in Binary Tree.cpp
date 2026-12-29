@@ -1,4 +1,4 @@
-
+********************************************APPROACH 1st(DFS)********************************************************
 class Solution {// TIME:  O(N)                                 SPACE: O(H)
 public:
     // prev = maximum value encountered on the current root-to-node path
@@ -124,5 +124,87 @@ public:
 │ PATTERN TO REMEMBER:                               │
 │ TREE DFS + PATH MAXIMUM + SHARED ANSWER            │
 └────────────────────────────────────────────────────┘
+
+*/
+
+****************************************APPROACH 2nd(BFS)**************************************************************
+
+class Solution {
+public:
+    int goodNodes(TreeNode* root) {
+
+        if(root == NULL)
+        {
+            return 0;
+        }
+
+        // Store node and maximum value encountered on its path
+        queue<pair<TreeNode*, int>> q;
+
+        // Initially, root has no previous maximum
+        q.push({root, INT_MIN});
+
+        int count = 0;
+
+        while(!q.empty())
+        {
+            auto [node, prev] = q.front();
+            q.pop();
+
+            // Check whether current node is a good node
+            if(node->val >= prev)
+            {
+                count++;
+            }
+
+            // Update maximum value for child nodes
+            int maxi = max(prev, node->val);
+
+            // Push left child with updated maximum
+            if(node->left)
+            {
+                q.push({node->left, maxi});
+            }
+
+            // Push right child with updated maximum
+            if(node->right)
+            {
+                q.push({node->right, maxi});
+            }
+        }
+
+        return count;
+    }
+};
+
+/*
+
+┌──────────────────────────────────────────────┐
+│       1448. COUNT GOOD NODES (BFS)           │
+├──────────────────────────────────────────────┤
+│ APPROACH: BFS + QUEUE + PATH MAXIMUM         │
+│                                              │
+│ KEY IDEA:                                    │
+│ Store each node with its path maximum.       │
+│                                              │
+│ QUEUE:                                       │
+│ pair<TreeNode*, int>                         │
+│ {node, maximum_so_far}                       │
+│                                              │
+│ ALGORITHM:                                   │
+│ 1. Push {root, INT_MIN} into queue.          │
+│ 2. Pop node and its previous maximum.        │
+│ 3. Check node->val >= prev.                  │
+│ 4. If true, increment count.                 │
+│ 5. Calculate maxi = max(prev, node->val).    │
+│ 6. Push children with updated maxi.          │
+│ 7. Return count after BFS finishes.          │
+│                                              │
+│ IMPORTANT:                                   │
+│ Every node carries its own path maximum.     │
+│                                              │
+│ TIME:  O(N)                                  │
+│ SPACE: O(W), worst case O(N)                 │
+└──────────────────────────────────────────────┘
 
 */
